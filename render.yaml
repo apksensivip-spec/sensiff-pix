@@ -3,7 +3,6 @@ services:
     name: sensiff-pix
     runtime: node
     plan: free
-    rootDir: backend/server
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /
