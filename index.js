@@ -11,9 +11,11 @@ const express = require("express");
 const admin = require("firebase-admin");
 const { MercadoPagoConfig, Payment } = require("mercadopago");
 
-const MP_ACCESS_TOKEN =
-  process.env.MP_ACCESS_TOKEN ||
-  "APP_USR-2224456300486133-072318-9bdb174a051e8c30f572f03df5d20925-3133125920";
+const MP_ACCESS_TOKEN = process.env.MP_ACCESS_TOKEN;
+if (!MP_ACCESS_TOKEN) {
+  console.error("Defina MP_ACCESS_TOKEN nas variáveis de ambiente do Render");
+  process.exit(1);
+}
 
 function initFirebase() {
   if (admin.apps.length) return;
